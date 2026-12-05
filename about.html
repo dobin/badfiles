@@ -60,8 +60,9 @@
         <h2>What can the file do?</h2>
         <dl>
             <dt>Exec</dt>
-            <dd>True if a normal feature can run code or deliver something the user can then run. Launching an <code>.exe</code> runs code;
-            opening a <code>.zip</code> does not, but the user can launch a program inside. A possible parser flaw alone does not count.</dd>
+            <dd>True if opening a delivered file can lead to code running on the recipient's Windows device through normal user-facing features.
+            An <code>.exe</code> runs directly; a <code>.zip</code> can carry a program the user launches separately. Opening an <code>.aspx</code>
+            attachment does not run its server-side code. Neither server-side execution nor a hypothetical parser flaw is sufficient.</dd>
             <dt>Container</dt>
             <dd>True if the format can carry other files. This describes what it holds, not whether opening it runs anything.</dd>
             <dt>RiskMechanisms</dt>
