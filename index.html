@@ -81,10 +81,10 @@
                 $.each(data, function(key, value) {
                     var row = $('<tr></tr>');
 
-                    const yesNo = flag => flag === true ? 'Yes' : flag === false ? 'No' : '—';
                     for (const text of [value.Extension, value.Description,
                         (value.RiskMechanisms ?? []).join(', ') || '',
-                        yesNo(value.Exec), value.InitialAccessUse ?? 'Not assessed', value.Notes]) {
+                        value.Exec === true ? 'Yes' : '',
+                        value.InitialAccessUse === 'observed' ? 'observed' : '', value.Notes]) {
                         row.append($('<td>').text(text));
                     }
                     $('#myTable tbody').append(row);
