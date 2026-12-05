@@ -38,194 +38,61 @@
         </div>
     </nav>
 
-    <h1>Legend</h1>
+    <main class="container my-4">
+        <h1>File extension legend</h1>
+        <p>The <a href="info.json">JSON catalog</a> describes ordinary file behavior on current Windows.
+        See the <a href="https://github.com/dobin/badfiles#extension-data">README specification</a> for the full schema.</p>
 
-    There are many lists out there which enumerate bad, malicious, or potentially dangerous file extensions. <br>
-    The list usually includes .exe, .dll, .docx, .zip, .iso and .html. But why are these file extensions dangerous?
-    Are they all equally dangerous? <br>
-    This website or list should give a more nuanced view on the whole problem.
-    It is part of Windows Application Attack Surface Analyzer <a href="https://github.com/dobin/waasa">WAASA</a>.
+        <h2>Identifying a file</h2>
+        <dl>
+            <dt>Extension</dt>
+            <dd>One record per lowercase suffix, including the dot (for example, <code>.docx</code>).</dd>
+            <dt>Description</dt>
+            <dd>A short, neutral name for the format.</dd>
+            <dt>Common</dt>
+            <dd>Would an ordinary corporate Windows user regularly see this file as a document, attachment, download, or desktop shortcut?
+            <code>.docx</code>: yes. <code>.dll</code>: no, even though DLLs are installed on most PCs.
+            This is an editorial judgment about everyday work, not measured prevalence, a risk rating, or an allowlist.</dd>
+            <dt>Category</dt>
+            <dd>One label for grouping files, not for rating risk: Executable, Script, Office, Archive, System, Web, Document, Code, Certificate, or Other.</dd>
+        </dl>
 
-    <h3>Category</h3>
-    <p>
-    A wide categorization of the extensions. 
-    Mostly for <b>organizational purposes</b>. 
-    Not strict, consumed by humans, informative.<br>
+        <h2>What can the file do?</h2>
+        <dl>
+            <dt>Exec</dt>
+            <dd>True if a normal feature can run code or deliver something the user can then run. Launching an <code>.exe</code> runs code;
+            opening a <code>.zip</code> does not, but the user can launch a program inside. A possible parser flaw alone does not count.</dd>
+            <dt>Container</dt>
+            <dd>True if the format can carry other files. This describes what it holds, not whether opening it runs anything.</dd>
+            <dt>RiskMechanisms</dt>
+            <dd>Labels for how risk can arise: <code>native-code</code>, <code>script</code>, <code>macro</code>, <code>embedded-object</code>,
+            <code>container</code>, <code>launch-reference</code>, <code>configuration-change</code>, <code>external-resource</code>, or <code>credential-exposure</code>.
+            The <code>container</code> label matches the Container field.</dd>
+            <dt>Notes</dt>
+            <dd>Explain the specific risk and any application or user action it requires, such as enabling content after opening a document.</dd>
+        </dl>
 
-    <table class="table">
-        <tr>
-            <th>Category</th>
-            <th>Description</th>
-            <th>Can execute?</th>
-        </tr>
-        <tr>
-            <td>Office</td>
-            <td>Mostly MS Office related (.docx, .pptm)</td>
-            <td>Yes: Makros, OLE</td>
-        </tr><tr>
-            <td>Executable</td>
-            <td>Its a file intended to be executed, native code (.exe, .bat)</td>
-            <td>Always</td>
-        </tr><tr>
-            <td>Script</td>
-            <td>Its a file intended to be executed, interpreted code (.js, .vb)</td>
-            <td>Usually</td>
-        </tr><tr>
-            <td>Code</td>
-            <td>It has code, but cannot be executed by double clicking (.dll, .aspx)</td>
-            <td>Never</td>
-        </tr><tr>
-            <td>System</td>
-            <td>Windows related files without much details (can be executable, script, code...)</td>
-            <td>Can</td>
-        </tr><tr>
-            <td>Document</td>
-            <td>A document which cannot execute code (.rtf)</td>
-            <td>Never</td>
-        </tr><tr>
-            <td>Archive</td>
-            <td>File archive (.zip, .rar). Can usually execute code.</td>
-            <td>Always</td>
-        </tr><tr>
-            <td>HTML</td>
-            <td>Special case dedicated for HTML (.html, .htm). Can execute code by HTML Smuggling files</td>
-            <td>Yes</td>
-        </tr><tr>
-            <td>Image</td>
-            <td>Plain old images (.jpg, .gif)</td>
-            <td>No</td>
-        </tr>
-    </table>
+        <h2>Evidence of initial access</h2>
+        <dl>
+            <dt>InitialAccessUse</dt>
+            <dd><code>observed</code> means a documented incident or published research demonstration used the format to gain initial access within a rolling 15-year window.
+            Notes distinguish demonstrations from incidents. A blocklist entry, speculation, or use only after compromise does not qualify.</dd>
+            <dd><code>not-observed</code> means a search found no qualifying evidence, not that the format is safe or was never used. An absent field means the format has not yet been assessed.</dd>
+            <dt>Sources</dt>
+            <dd>Supporting URLs for the record: format or vendor documentation for capabilities, and dated incident reports or security research for initial access.</dd>
+        </dl>
 
-    </p>
-
-    <h3>Exec</h3>
-    <p>
-    Is it possible to <b>execute code when opened/clicked</b>? <br>
-    Or in other words, can it lead to initial access?
-    <ul>
-        <li>Directly executable: .exe, .com, .scr</li>
-        <li>Feature executable: .docm (Makros and OLE)</li>
-        <li>File container: .zip, .iso (can contain executable files)</li>
-        <li>Special cases: .lnk, .reg</li>
-    </ul>
-    Note: For many of the more unknown/uncommon file extensions, it is not completely clear if code execution is possible.
-    </p>
-
-    <h3>MITRE Initial Access & Execution</h3>
-    <p>
-    <b>MITRE Initial Access</b>: Is the file extension being used for initial access? (Opinion based on CTI)<br>
-    Currently, a lot of attacks involve .iso, .zip with a .exe or .bat. Also .docm has been widely used, now 
-    superseeded by .one. This is based on my own Cyber Threat Intelligence (CTI) gathering and common sense.
-    <br>
-    <br>
-    <b>MITRE Execution</b>: Is the file extension being used for execution? <br>
-    This opinion is also based on CTI. For example threat actors like to chain .lnk, .bat, .js, .vbs and rundll 
-    to execute different parts of their execution chain. 
-    <br>
-    </p>
-
-    <h3>Builtin</h3>
-    <p>
-        If its generally directly builtin into windows. Informative, unstable. <br>
-        .exe is always builtin, .docm is an optional software.
-    </p>
-
-    <h1>YAML Specification</h1>
-    The <a href="https://github.com/dobin/badfiles/blob/main/info.yaml">YAML file</a> contains more data than displayed currently.
-    <p>
-        <table class="table">
-            <tr>
-                <td>Extension</td>
-                <td>The file extension, with a dot (.exe)</td>
-            </tr><tr>
-                <td>Category</td>
-                <td>Broad category of this file extension (Archive, Executable)</td>
-            </tr><tr>
-                <td>Description</td>
-                <td>The file extension written out (.msi -> Windows Installer Package)</td>
-            </tr><tr>
-                <td>Confidence</td>
-                <td>
-                    How much i'd trust ALL information in this extension description <br>
-                    "High" when written, "Low" when nothing is mentioned.
-                </td>
-            </tr><tr>
-                <td>Common</td>
-                <td>
-                    Is the file a common sight? (.docx yes, .pif no) <br>
-                    True if its common, default is False. 
-                </td>
-            </tr><tr>
-                <td>Exec</td>
-                <td>
-                    Can the file be executed (.exe, .vb), or provides feature which can lead to execution? (.docm, .iso)<br>
-                    Or in other words, can this file be reasonably lead the user to execute attacker code? Default False.
-                </td>
-            </tr><tr>
-                <td>Code</td>
-                <td>
-                    The file contains code, which cannot be directly executed when clicking. <br>
-                    For example .dll, .aspx, .sh are typically harmless when clicked. Can be used for MITRE Execution. Default False.
-                </td>
-            </tr><tr>
-                <td>MitreInitialAccess</td>
-                <td>
-                    The extension is known to be used in real world attacks as initial access.
-                    Either "often" or "sometimes". Will be "no" if not set.
-                </td>
-            </tr><tr>
-                <td>MitreExecution</td>
-                <td>
-                    The extension is known to be used in real world attacks as execution.
-                    Either "often" or "sometimes". Will be "no" if not set.
-                </td>
-            </tr><tr>
-                <td>WindowsBuiltin</td>
-                <td>
-                    Does windows support it out of the box. <br>
-                    .docx will be a False, .zip will be a True. Default False.
-                </td>
-            </tr><tr>
-                <td>Notes</td>
-                <td>
-                    Notes about the exploitability, recommendations, hardening etc.
-                </td>
-            </tr><tr>
-                <td>Container</td>
-                <td>
-                    Set to true if it can contain other files (e.g. .zip, .iso, .docx). <br>
-                    Usually always executable. Default False.
-                </td>
-            </tr><tr>
-                <td>BusinessCase</td>
-                <td>
-                    Does a business case exist for this file extension? <br>
-                    .docx often has one, .pif not. Default False.
-                </td>
-            </tr>
-        </table>
-    </p>
-
-    <h1>Source</h1>
-    <p>
-    Github Repo: <a href="https://github.com/dobin/badfiles">dobin/badfiles</a>
-    <br>
-    Waasa: <a href="https://github.com/dobin/waasa">dobin/waasa</a><br>
-    </p>
-
-    <h1>Where is the data coming from?</h1>
-
-    <ul>
-        <li>filesec.io list</li>
-        <li>govcert.ch list </li>
-        <li>IOProtect.ch list</li>
-        <li>MS Outlook & OneNote list https://support.microsoft.com/en-us/office/blocked-attachments-in-outlook-434752e1-02d3-4e90-9124-8b81e49a8519</li>
-        <li>https://github.com/michalzobec/Security-Blocked-File-Extensions-Attachments</li>
-        <li>ChatGPT</li>
-        <li>Me</li>
-        <li>https://www.howtogeek.com/137270/50-file-extensions-that-are-potentially-dangerous-on-windows/</li>
-    </ul>
+        <h2>Project and reference lists</h2>
+        <p><a href="https://github.com/dobin/badfiles">badfiles repository</a> · <a href="https://github.com/dobin/waasa">Windows Application Attack Surface Analyzer (WAASA)</a></p>
+        <ul>
+            <li><a href="https://filesec.io">FileSec file types</a></li>
+            <li><a href="https://govcert.ch/downloads/blocked-filetypes.txt">GovCERT.ch blocked file types</a></li>
+            <li><a href="https://support.microsoft.com/en-us/office/blocked-attachments-in-outlook-434752e1-02d3-4e90-9124-8b81e49a8519">Microsoft: Blocked attachments in Outlook</a></li>
+            <li><a href="https://github.com/michalzobec/Security-Blocked-File-Extensions-Attachments">Michal Zobec’s blocked attachment extensions</a></li>
+            <li><a href="https://github.com/chromium/chromium/blob/main/components/safe_browsing/content/resources/download_file_types.asciipb">Chrome Safe Browsing download file types</a></li>
+            <li><a href="https://www.howtogeek.com/137270/50-file-extensions-that-are-potentially-dangerous-on-windows/">How-To Geek: Potentially dangerous file extensions on Windows</a></li>
+        </ul>
+    </main>
 
 </body>
 </html>

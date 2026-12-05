@@ -22,13 +22,26 @@ Check it at: [badfiles.ch](https://github.com/dobin/badfiles)
 * Me
 * [Chrome Safe Browsing list](https://github.com/chromium/chromium/blob/main/components/safe_browsing/content/resources/download_file_types.asciipb)
 
-MITRE Initial Access and MITRE Execution is done based on my CTI. 
+## Extension data
 
-The main reference file is located in the Waasa project at [info.yaml](https://github.com/dobin/waasa/blob/master/waasa/Data/info.yaml).
-badfiles.ch is just a viewer. Check the waasa project more more information about the data sources.
+[`info.json`](info.json) is the source of truth. Edit it directly; there is no YAML generation step. `waasa.json` is separate Windows file-association data.
 
+### Specification for enrichment
 
-## Dat Files
+Use one record per unique lowercase, dot-prefixed `Extension`. Describe ordinary behavior on current Windows. Mention a necessary application or user action, not a matrix of Windows versions. A historical report can establish observed use without establishing that its behavior still works today.
 
-* `info.yaml`: List of bad file extensions as yaml
-* `info.json`: `info.yaml` converted to json
+| Field | Meaning |
+| --- | --- |
+| `Description` | Short, neutral label identifying the format, e.g. “Microsoft Word macro-enabled document”. |
+| `Common` | Would an ordinary corporate Windows user regularly encounter this file in everyday work, for example as a document, attachment, download, or desktop shortcut? An editorial yes/no judgment, not measured prevalence: `.docx` is true; `.dll` is false even though DLLs are installed on nearly every PC. This is not a risk rating or an allowlist. |
+| `Notes` | One to three sentences explaining the specific risk and what must happen for it to arise. Distinguish opening a file from enabling content or launching a file inside it. Avoid generic warnings. |
+| `Category` | One organizational label: `Executable`, `Script`, `Office`, `Archive`, `System`, `Web`, `Document`, `Code`, `Certificate`, or `Other`. Not a risk rating. |
+| `Exec` | True if normal user-facing functionality can run code or deliver content the user can then execute. For example, launching an `.exe` runs code; opening a `.zip` does not, but the user can launch a contained program. Do not set true solely because a parser could have a vulnerability. |
+| `Container` | Can carry other files as content. This does not imply that opening the container executes them. |
+| `RiskMechanisms` | Array of applicable mechanisms: `native-code`, `script`, `macro`, `embedded-object`, `container`, `launch-reference`, `configuration-change`, `external-resource`, `credential-exposure`. Use `container` consistently with `Container`. |
+| `InitialAccessUse` | `observed` or `not-observed`, following the evidence rule below. Replaces `MitreInitialAccess`; retire `MitreExecution` without replacement. |
+| `Sources` | Array of supporting URLs. Prefer format or vendor documentation for capabilities and dated incident reports or security research for initial access. Preserve existing `Chrome*` data independently. |
+
+**Initial access evidence rule:** Use a rolling 15-year window. Mark `observed` if a source documents real-world initial access using this format or published research demonstrates its use for that purpose within the window. In `Notes`, distinguish a research demonstration from a reported incident. A blocklist entry, a speculative warning, or use only after compromise is not enough. Mark `not-observed` when a search finds no qualifying evidence; it does not mean “never used” or “safe”. Leave the field absent on entries not yet assessed rather than converting missing legacy values to `not-observed`.
+
+Some records retain additional historical metadata, such as `WindowsBuiltin`, `BusinessCase`, and `Confidence`. These fields are not evidence of initial access.

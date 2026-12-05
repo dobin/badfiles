@@ -1,7 +1,9 @@
-table.dataTable thead .sorting, table.dataTable thead .sorting_asc, table.dataTable thead .sorting_desc, table.dataTable thead .sorting_asc_disabled, table.dataTable thead .sorting_desc_disabled {
+table.dataTable thead th.sorting, table.dataTable thead th.sorting_asc, table.dataTable thead th.sorting_desc, table.dataTable thead th.sorting_asc_disabled, table.dataTable thead th.sorting_desc_disabled {
     cursor: pointer;
     background-repeat: no-repeat;
-    background-position: center left;
+    background-position: center right;
+    padding-left: 8px;
+    padding-right: 30px;
 }
 
 h2, h3, h4, h5 {
@@ -24,4 +26,5 @@ h2, h3, h4, h5 {
 
 .table thead th {
     border-bottom-color: #e0e0e0 !important; /* Adjust the header bottom border if needed */
+    text-align: left;
 }

@@ -6,6 +6,7 @@
     <title>Bad Files</title>
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
 
     <script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.5.1.js"></script>
     <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js"></script>
@@ -37,18 +38,37 @@
             </div>
         </div>
     </nav>
+
+  
+  <!-- Modal -->
+  <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          Your modal content goes here.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
     
     <table id="myTable" class="table compact cell-border ">
         <thead>
             <tr>
                 <th>Extension</th>
+                <th>Type Description</th>
                 <th>Category</th>
+                <th title="Regularly encountered in everyday corporate work">Common</th>
                 <th>Exec</th>
-                <th>MITRE InitialAccess</th>
-                <th>MITRE Execution</th>
-
-                <th>Notes</th>
-                <th>Builtin</th>
+                <th>InTheWild</th>
+                <th>Security Notes</th>
             </tr>
         </thead>
         <tbody>
@@ -62,38 +82,11 @@
                 $.each(data, function(key, value) {
                     var row = $('<tr></tr>');
 
-                    var Confidence = value.Confidence !== undefined ? value.Confidence : '';
-                    var Common = value.Common !== undefined ? value.Common : '';
-                    var Exec = value.Exec !== undefined ? value.Exec : '';
-                    var Category = value.Category !== undefined ? value.Category : '';
-                    var MitreInitialAccess = value.MitreInitialAccess !== undefined ? value.MitreInitialAccess : '';
-                    var MitreExecution = value.MitreExecution !== undefined ? value.MitreExecution : '';
-                    var WindowsBuiltin = value.WindowsBuiltin !== undefined ? value.WindowsBuiltin : '';
-                    var Notes = value.Notes !== undefined ? value.Notes : '';
-
-                    row.append('<td style="padding-left: 1em">' + value.Extension + '</td>');
-                    row.append('<td>' + Category + '</td>');
-
-                    if (Exec == "") {
-                        row.append('<td>' + Exec + '</td>');
-                    } else {
-                        row.append('<td style="color: red;" data-bs-toggle="tooltip" data-bs-placement="top" title="Can execute arbitrary code when opened">' + Exec + '</td>');
+                    const yesNo = flag => flag === true ? 'Yes' : flag === false ? 'No' : '—';
+                    for (const text of [value.Extension, value.Description, value.Category,
+                        yesNo(value.Common), yesNo(value.Exec), value.InitialAccessUse ?? 'Not assessed', value.Notes]) {
+                        row.append($('<td>').text(text));
                     }
-
-                    if (MitreInitialAccess == "") {
-                        row.append('<td>' + '</td>');
-                    } else {
-                        row.append('<td style="color: orange;" data-bs-toggle="tooltip" data-bs-placement="top" title="MITRE Initial Access">' + MitreInitialAccess + '</td>');
-                    }
-                    if (MitreExecution == "") {
-                        row.append('<td>' + '</td>');
-                    } else {
-                        row.append('<td style="color: orange;" data-bs-toggle="tooltip" data-bs-placement="top" title="MITRE Execution">' + MitreExecution + '</td>');
-                    }
-                    
-                    
-                    row.append('<td>' + Notes + '</td>');
-                    row.append('<td data-bs-toggle="tooltip" data-bs-placement="top" title="Windows builtin">' + WindowsBuiltin + '</td>');
                     $('#myTable tbody').append(row);
                 });
 
