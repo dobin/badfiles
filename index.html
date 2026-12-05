@@ -65,7 +65,6 @@
                 <th>Extension</th>
                 <th>Type Description</th>
                 <th>Category</th>
-                <th title="Regularly encountered in everyday corporate work">Common</th>
                 <th>Exec</th>
                 <th>InTheWild</th>
                 <th>Security Notes</th>
@@ -84,7 +83,7 @@
 
                     const yesNo = flag => flag === true ? 'Yes' : flag === false ? 'No' : '—';
                     for (const text of [value.Extension, value.Description, value.Category,
-                        yesNo(value.Common), yesNo(value.Exec), value.InitialAccessUse ?? 'Not assessed', value.Notes]) {
+                        yesNo(value.Exec), value.InitialAccessUse ?? 'Not assessed', value.Notes]) {
                         row.append($('<td>').text(text));
                     }
                     $('#myTable tbody').append(row);
