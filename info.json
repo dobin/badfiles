@@ -947,6 +947,66 @@
     "ChromeAutoOpenHint": "UNKNOWN"
   },
   {
+    "Extension": ".dot",
+    "Description": "Microsoft Word 97–2003 document template",
+    "Category": "Office",
+    "Common": false,
+    "Exec": true,
+    "Container": true,
+    "RiskMechanisms": ["container", "macro", "embedded-object", "external-resource"],
+    "InitialAccessUse": "not-observed",
+    "Notes": "When Word uses a binary template, its VBA can run only if macro policy permits it. The template can also supply linked content or embedded files; creating a document from it does not launch those files.",
+    "Sources": ["https://fileinfo.com/extension/dot", "https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked"]
+  },
+  {
+    "Extension": ".xlt",
+    "Description": "Microsoft Excel 97–2003 workbook template",
+    "Category": "Office",
+    "Common": false,
+    "Exec": true,
+    "Container": true,
+    "RiskMechanisms": ["container", "macro", "embedded-object", "external-resource"],
+    "InitialAccessUse": "not-observed",
+    "Notes": "A workbook created from this template can inherit VBA, Excel 4.0 macro sheets, embedded files, or external data links. Viewing cells does not authorize macros or a connection to an external data source; Excel applies separate security settings to each.",
+    "Sources": ["https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel", "https://fileinfo.com/extension/xlt"]
+  },
+  {
+    "Extension": ".pot",
+    "Description": "Microsoft PowerPoint 97–2003 presentation template",
+    "Category": "Office",
+    "Common": false,
+    "Exec": true,
+    "Container": true,
+    "RiskMechanisms": ["container", "macro", "embedded-object", "launch-reference"],
+    "InitialAccessUse": "not-observed",
+    "Notes": "Slides created from the template can inherit embedded files, action links, or VBA. Displaying the slide does not by itself activate an embedded file or follow a link, and macros require PowerPoint to permit them.",
+    "Sources": ["https://fileinfo.com/extension/pot", "https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-ppt/"]
+  },
+  {
+    "Extension": ".pps",
+    "Description": "Microsoft PowerPoint 97–2003 slide show",
+    "Category": "Office",
+    "Common": false,
+    "Exec": true,
+    "Container": true,
+    "RiskMechanisms": ["container", "macro", "embedded-object", "launch-reference"],
+    "InitialAccessUse": "observed",
+    "Notes": "Opening the file normally starts the slide show in PowerPoint; it does not by itself authorize VBA or launch an embedded file. Slide actions can open links or objects when activated. Forcepoint documented malicious .pps files used to deliver a backdoor in the MONSOON campaign in 2016.",
+    "Sources": ["https://fileinfo.com/extension/pps", "https://attack.mitre.org/software/S0129/", "https://www.forcepoint.com/sites/default/files/resources/files/forcepoint-security-labs-monsoon-analysis-report.pdf"]
+  },
+  {
+    "Extension": ".wll",
+    "Description": "Microsoft Word native add-in library",
+    "Category": "Office",
+    "Common": false,
+    "Exec": true,
+    "Container": false,
+    "RiskMechanisms": ["native-code"],
+    "InitialAccessUse": "not-observed",
+    "Notes": "Native code runs in the Word process when a compatible desktop version of Word loads the add-in, not when the file is downloaded. Check Point's 2020 Naikon report describes a .wll installed by an earlier stage, not a .wll delivered for initial access.",
+    "Sources": ["https://fileinfo.com/extension/wll", "https://research.checkpoint.com/2020/naikon-apt-cyber-espionage-reloaded/"]
+  },
+  {
     "Extension": ".dotm",
     "Description": "Microsoft Word macro-enabled template",
     "Category": "Office",
@@ -2491,6 +2551,30 @@
     "ChromeAutoOpenHint": "UNKNOWN"
   },
   {
+    "Extension": ".xht",
+    "Description": "XHTML web page (short suffix)",
+    "Category": "Web",
+    "Common": false,
+    "Exec": true,
+    "Container": true,
+    "RiskMechanisms": ["container", "script", "external-resource"],
+    "InitialAccessUse": "not-observed",
+    "Notes": "Opening the page in a browser that permits scripting can run JavaScript and load remote resources. The page can offer an embedded file for download, but opening the page does not launch a native Windows program. No qualifying initial-access report was found for the .xht suffix.",
+    "Sources": ["https://www.rfc-editor.org/rfc/rfc3236#section-2", "https://html.spec.whatwg.org/multipage/xhtml.html#parsing-xhtml-documents"]
+  },
+  {
+    "Extension": ".xhtml",
+    "Description": "XHTML web page",
+    "Category": "Web",
+    "Common": false,
+    "Exec": true,
+    "Container": true,
+    "RiskMechanisms": ["container", "script", "external-resource", "credential-exposure"],
+    "InitialAccessUse": "observed",
+    "Notes": "Opening the page in a browser that permits scripting can run JavaScript, load remote resources or offer an embedded download; it does not launch a native Windows program. On May 18, 2023, Trend Micro reported phishing emails with .xhtml attachments that imitated sign-in pages and asked recipients to enter credentials.",
+    "Sources": ["https://www.rfc-editor.org/rfc/rfc3236#section-2", "https://html.spec.whatwg.org/multipage/xhtml.html#parsing-xhtml-documents", "https://www.trendmicro.com/vinfo/us/threat-encyclopedia/spam/3739/the-rise-of-xhtml-attachment-in-phishing-emails"]
+  },
+  {
     "Extension": ".htm",
     "Description": "HTML web page (short suffix)",
     "Category": "Web",
@@ -3640,6 +3724,90 @@
     "ChromeAutoOpenHint": "ALLOW_AUTO_OPEN"
   },
   {
+    "Extension": ".vsix",
+    "Description": "Visual Studio or Visual Studio Code extension package",
+    "Common": false,
+    "Notes": "Installing the package in the editor it was built for makes the extension available. If the package contains code, the editor runs it when it loads or activates the installed extension. ReversingLabs reported malicious VS Code extensions that stole sensitive information.",
+    "Category": "Code",
+    "Exec": true,
+    "Container": true,
+    "RiskMechanisms": ["container", "script", "configuration-change"],
+    "InitialAccessUse": "observed",
+    "Sources": ["https://learn.microsoft.com/en-us/visualstudio/extensibility/anatomy-of-a-vsix-package", "https://code.visualstudio.com/api/references/activation-events", "https://www.reversinglabs.com/blog/malicious-helpers-vs-code-extensions-observed-stealing-sensitive-information"]
+  },
+  {
+    "Extension": ".sln",
+    "Description": "Visual Studio solution file",
+    "Common": false,
+    "Notes": "A solution references projects rather than containing them. When Visual Studio loads those projects, a design-time build can run project tasks before the user requests a build. A 2023 research demonstration also showed code running when Visual Studio opened a solution with a crafted companion settings file; the solution text alone was not the payload.",
+    "Category": "Code",
+    "Exec": true,
+    "Container": false,
+    "RiskMechanisms": ["launch-reference"],
+    "InitialAccessUse": "observed",
+    "Sources": ["https://learn.microsoft.com/en-us/visualstudio/extensibility/internals/solution-dot-sln-file", "https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-security-best-practices", "https://github.com/mitjakolsek/EvilSln"]
+  },
+  {
+    "Extension": ".csproj",
+    "Description": "MSBuild C# project file",
+    "Common": false,
+    "Notes": "When Visual Studio loads the project, a design-time build can run tasks needed by the editor; an explicit build can run additional tasks defined or imported by the project. Neither requires launching the compiled C# application. A 2023 research demonstration separately showed code execution on project load with a crafted companion settings file.",
+    "Category": "Code",
+    "Exec": true,
+    "Container": false,
+    "RiskMechanisms": ["script", "launch-reference"],
+    "InitialAccessUse": "observed",
+    "Sources": ["https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild", "https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-security-best-practices", "https://github.com/mitjakolsek/EvilSln"]
+  },
+  {
+    "Extension": ".vbproj",
+    "Description": "MSBuild Visual Basic project file",
+    "Common": false,
+    "Notes": "Visual Studio can run project tasks during a design-time build when it loads the project. A regular build can also run scripts or programs specified by build events, without starting the compiled Visual Basic application.",
+    "Category": "Code",
+    "Exec": true,
+    "Container": false,
+    "RiskMechanisms": ["script", "launch-reference"],
+    "InitialAccessUse": "not-observed",
+    "Sources": ["https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild", "https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-security-best-practices"]
+  },
+  {
+    "Extension": ".vcxproj",
+    "Description": "Visual Studio C++ project file",
+    "Common": false,
+    "Notes": "When Visual Studio or MSBuild builds the selected configuration, its build events can launch programs before compilation or after linking. In 2021 Microsoft reported that ZINC sent security researchers C++ projects whose pre-build events ran malware.",
+    "Category": "Code",
+    "Exec": true,
+    "Container": false,
+    "RiskMechanisms": ["script", "launch-reference"],
+    "InitialAccessUse": "observed",
+    "Sources": ["https://learn.microsoft.com/en-us/cpp/build/how-to-use-build-events-in-msbuild-projects", "https://www.microsoft.com/en-us/security/blog/2021/01/28/zinc-attacks-against-security-researchers/"]
+  },
+  {
+    "Extension": ".props",
+    "Description": "MSBuild property sheet",
+    "Common": false,
+    "Notes": "When MSBuild evaluates a project that imports the sheet, its properties can change which tools or tasks the build uses. A tool selected by the sheet runs when the build reaches the step that invokes it, not when someone views the sheet as XML.",
+    "Category": "Code",
+    "Exec": true,
+    "Container": false,
+    "RiskMechanisms": ["configuration-change", "launch-reference"],
+    "InitialAccessUse": "not-observed",
+    "Sources": ["https://learn.microsoft.com/en-us/visualstudio/msbuild/customize-by-directory", "https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-security-best-practices"]
+  },
+  {
+    "Extension": ".targets",
+    "Description": "MSBuild target definitions",
+    "Common": false,
+    "Notes": "Importing the file makes its targets available to a project; MSBuild runs their tasks when a build reaches the corresponding target and its conditions are met. In 2023 ReversingLabs found malicious NuGet packages that supplied .targets files to run malware during a developer's build.",
+    "Category": "Code",
+    "Exec": true,
+    "Container": false,
+    "RiskMechanisms": ["script", "launch-reference"],
+    "InitialAccessUse": "observed",
+    "Sources": ["https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-targets", "https://www.reversinglabs.com/blog/iamreboot-malicious-nuget-packages-exploit-msbuild-loophole"]
+  },
+  {
     "Extension": ".vsmacros",
     "Description": "Legacy Visual Studio binary macro project",
     "Common": false,
@@ -3728,6 +3896,37 @@
     "ChromePlatform": "PLATFORM_TYPE_WINDOWS",
     "ChromeDangerLevel": "ALLOW_ON_USER_GESTURE",
     "ChromeAutoOpenHint": "DISALLOW_AUTO_OPEN"
+  },
+  {
+    "Extension": ".rdp",
+    "Description": "Remote Desktop connection profile",
+    "Category": "System",
+    "Common": false,
+    "Exec": false,
+    "Container": false,
+    "RiskMechanisms": ["external-resource", "configuration-change"],
+    "InitialAccessUse": "observed",
+    "WindowsBuiltin": true,
+    "Notes": "Opening the profile starts the Remote Desktop client, not a local script. If the user connects, the remote session may gain access to local resources such as redirected drives, subject to client policy. Microsoft documented signed .rdp attachments in Midnight Blizzard phishing emails in 2024.",
+    "Sources": [
+      "https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-properties",
+      "https://www.microsoft.com/en-us/security/blog/2024/10/29/midnight-blizzard-conducts-large-scale-spear-phishing-campaign-using-rdp-files/"
+    ]
+  },
+  {
+    "Extension": ".wsb",
+    "Description": "Windows Sandbox configuration",
+    "Category": "System",
+    "Common": false,
+    "Exec": true,
+    "Container": false,
+    "RiskMechanisms": ["configuration-change", "launch-reference"],
+    "InitialAccessUse": "not-observed",
+    "Notes": "Opening the configuration with Windows Sandbox enabled can start a program inside the sandbox, not directly on the host. The configuration can also expose mapped host folders to the sandbox. A documented MirrorFace incident used the file after compromise, not for initial access.",
+    "Sources": [
+      "https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file",
+      "https://blog-en.itochuci.co.jp/entry/2025/03/12/140000"
+    ]
   },
   {
     "Extension": ".diagpkg",
