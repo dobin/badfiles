@@ -40,8 +40,14 @@
 
     <main class="container my-4">
         <h1>File extension legend</h1>
+        
         <p>The <a href="info.json">JSON catalog</a> describes ordinary file behavior on current Windows.
         See the <a href="https://github.com/dobin/badfiles#extension-data">README specification</a> for the full schema.</p>
+
+        <p>This page focuses on initial-access - how large is the risk if a user opens a file with this extension. 
+            For example <code>.dll</code> files are used often for attacks, but are harmless if opened normally.</p>
+
+        <p>The list is based on existing bad-files lists and research, and augmented with AI. </p>
 
         <h2>Identifying a file</h2>
         <dl>
@@ -50,9 +56,7 @@
             <dt>Description</dt>
             <dd>A short, neutral name for the format.</dd>
             <dt>Common</dt>
-            <dd>Would an ordinary corporate Windows user regularly see this file as a document, attachment, download, or desktop shortcut?
-            <code>.docx</code>: yes. <code>.dll</code>: no, even though DLLs are installed on most PCs.
-            This is an editorial judgment about everyday work, not measured prevalence, a risk rating, or an allowlist.</dd>
+            <dd>Would an ordinary corporate Windows user regularly see this file as a document, attachment, download, or desktop shortcut?</dd>
             <dt>Category</dt>
             <dd>One label for grouping files, not for rating risk: Executable, Script, Office, Archive, System, Web, Document, Code, Certificate, or Other.</dd>
         </dl>
@@ -76,8 +80,7 @@
         <h2>Evidence of initial access</h2>
         <dl>
             <dt>InitialAccessUse</dt>
-            <dd><code>observed</code> means a documented incident or published research demonstration used the format to gain initial access within a rolling 15-year window.
-            Notes distinguish demonstrations from incidents. A blocklist entry, speculation, or use only after compromise does not qualify.</dd>
+            <dd><code>observed</code> means a documented incident or published research demonstration used the format to gain initial access within a rolling 15-year window.</dd>
             <dd><code>not-observed</code> means a search found no qualifying evidence, not that the format is safe or was never used. An absent field means the format has not yet been assessed.</dd>
             <dt>Sources</dt>
             <dd>Supporting URLs for the record: format or vendor documentation for capabilities, and dated incident reports or security research for initial access.</dd>
